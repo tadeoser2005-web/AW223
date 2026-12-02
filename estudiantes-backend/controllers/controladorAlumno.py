@@ -47,10 +47,9 @@ def actualizar():
 
 
 #ruta para eliminar alumno
-@controladorAlumnoBP.route('/eliminarAlumno',methods=['PUT']) #si lo dejamos sin el methods hay un get
-def eliminar():
-    id = request.form.get('id','').strip()
-    
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>',methods=['PUT']) #si lo dejamos sin el methods hay un get
+def eliminar(id):
+#parametrizamos la ruta para q reciba el id del alumno a eliminar     
     try:
         softDeleteEstudiante(id)
         return jsonify({"mensaje":"Se elimino el alumno correctamente"}),200

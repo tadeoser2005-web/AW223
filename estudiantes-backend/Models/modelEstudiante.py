@@ -1,8 +1,8 @@
 from app import mysql
-
+import MySQLdb.cursors #sirve para traer el contenido y las tblas
 
 def selectAll():
-    cursor = mysql.connection.cursor()
+    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor) #es para aparte de traer el valor tamb taraer clave
     cursor.execute("SELECT * FROM tb_alumnos WHERE state=1")
     consulta = cursor.fetchall() #fetchall arreja todo 
     cursor.close()
@@ -18,9 +18,9 @@ def insertEstudiante(nombre,carrera):
 #actualiza el estado en cero 
 def softDeleteEstudiante(id):
     cursor = mysql.connection.cursor()
-    cursor.execute("UPDATE tb_alumnos SET state=0 WHERE id=%s",(id))    
+    cursor.execute("UPDATE tb_alumnos SET state=0 WHERE id=%s",(id,))    
     mysql.connection.commit()
-    cursor.close
+    cursor.close()
     
 def actualizarEstudiante(id,nombre,carrera):
     cursor = mysql.connection.cursor()
